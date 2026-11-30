@@ -30,6 +30,11 @@ func TestBucketAdd(t *testing.T) {
 			want:   bucket{count: 1, s5: 1, bytes: 40, hist: [nLat]uint32{13: 1}},
 		},
 		{
+			name:   "latency_overflow",
+			record: Record{S: 200, RT: 61},
+			want:   bucket{count: 1, s2: 1, hist: [nLat]uint32{27: 1}},
+		},
+		{
 			name:    "blocked_request",
 			record:  Record{S: 429, B: 50, RT: 0.001},
 			blocked: true,
